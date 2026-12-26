@@ -1,0 +1,31 @@
+# What was tested, and what was not
+
+Version 1.0.0. The zip offered for download has SHA-256: 4414862245756e510560f83ceb165fa66ac054725e20baab4597989364d7ecef
+
+| What | Where | How we know | Result | Date |
+|---|---|---|---|---|
+| Windows start file from the unpacked zip, folder with a space, then all 11 menu entries (route without an AI), no internet (dead proxy), no browser | Windows 11 | LOCAL-OS, started by a script with typed input, not clicked | passed: 10 results and the data check, no error | 2026-12-26 |
+| Mac start file, one menu entry | Git Bash 5.3 on Windows | STAND-IN | passed | 2026-12-26 |
+| Start file copied alone, as when started inside the zip | Windows 11 | LOCAL-OS, on an earlier build of this version | said to unpack first | 2026-12-26 |
+| Start file with Python hidden | Windows 11 | STAND-IN, search path cut; on an earlier build of this version | said Python was not found; document opening switched off, so not seen | 2026-12-26 |
+| Kit tests (21): the lesson holds; numbers in guide, tasks, key and slides match the code; the lesson plan adds up; damaged data, locked notes and wrong options are caught; all 11 menu entries | Windows 11, source folder | LOCAL-OS | passed | 2026-12-26 |
+| The tests see faults: 11 planted ones, one at a time; and the tests written for the corrections fail on the version before them | Windows 11, copies of the source folder | LOCAL-OS | all seen failing | 2026-12-26 |
+| Slides: automatic check, then every slide looked at as a picture | Windows 11, hidden PowerPoint | LOCAL-OS | passed | 2026-12-26 |
+| `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 57 of 57 found (a first run missed 1, because a part had two "Check yourself" lines; the guide was changed) | 2026-12-26 |
+| Whole route without an AI | Mac | NOT RUN | | |
+| Steps 1.3, 2.1, 2.2, 3.1, 3.2 and two own ideas, asked with the requests of the guide | Windows 11, OpenCode | REAL-AI: deepseek-v4.1-flash-free, on the version before the last corrections | all 7 done; every number was the script's; it asked for a guess when one was missing. Step 3.2 and one own idea passed again on this version | 2026-12-26 |
+| `LEARN.md` followed by a beginner without an AI, by a learner who makes mistakes, and by a free AI on its own | Windows 11 | SIMULATED-LEARNER, on the version before the last corrections | all finished; damaged data gave believable wrong numbers, one own idea did not work, and several steps made them guess: corrected | 2026-12-26 |
+| `TEACH.md` followed by a teacher who prepares a class | Windows 11 | SIMULATED-LEARNER, on the version before the last corrections | the minute plan did not add up and the slides stood in another order: corrected; numbers computed again independently and found right | 2026-12-26 |
+| Awkward computers: non-English user name, synchronised desktop, full disk | | NOT RUN | | |
+| Used in a class | | NOT RUN | | |
+
+STUB: with a stand-in for the AI. STAND-IN: another system playing the part. LOCAL-OS: on the author's own computer.
+REAL-OS: on a fresh, real machine. REAL-AI: a real free model did it. SIMULATED-LEARNER: an AI that had only the public
+files; it finds missing steps, not confusion. CLASS: used in a class. NOT RUN: not tested.
+
+A second look by another AI model (Claude Sonnet, 2026-12-26, reading only) gave 11 findings, all corrected: the guide made one small study look too
+reliable, and the key said that a comparison by lot also deals with people who drop out.
+
+The numbers in the two tasks come from `tools/make_data.py`: in the report whose conclusion does not follow, the change appears in a simulation with no effect at all.
+Not known: whether people learn more with this than without it, and how it works with a screen reader.
+A result older than 12 months says little about today's AI services; treat it as not tested.

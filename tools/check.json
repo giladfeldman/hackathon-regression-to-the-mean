@@ -1,0 +1,33 @@
+{
+ "name": "regression-to-the-mean",
+ "version": "1.0.0",
+ "learner_docs": [
+  "LEARN.md",
+  "tasks/before.md",
+  "tasks/after.md",
+  "answers/tasks-key.md"
+ ],
+ "sites": [
+  "scirenity.com",
+  "github.com",
+  "opencode.ai", "orcid.org"
+ ],
+ "video": "",
+ "not_supported": {},
+ "allow": [],
+ "tests": [
+  {
+   "name": "kit",
+   "cmd": [
+    "{python}",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+   ],
+   "timeout": 300
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+title: "Regression to the mean: did the help work?"
+file: deck
+slides:
+  - kind: opening
+    time: 6 min
+    title: Test them twice
+    subtitle: "A hackathon about scores, luck and proof"
+    notes: >
+      Welcome. Do not explain anything yet, and do not say what the topic is: the first short task shows what learners think now.
+      Hand it out at once, five minutes, alone, no AI. Collect it or let them keep it until the end.
+  - kind: question
+    time: 1 min
+    title: Did the help work?
+    body:
+      - big: {value: "40 → 50", size: 88}
+      - text: {text: "The 30 lowest scorers took a course. An invented example.", size: 26}
+    notes: >
+      This is Report A of the first task. Let learners disagree. Do not give the answer: they will test it themselves. Ask
+      what they would want to see before they believed it, and leave the question on the board until the end.
+  - kind: goals
+    time: 1 min
+    title: What you will be able to do
+    body:
+      - table: [[You can, You show it by], [predict and report a second score, numbers next to your guess], [show what causes the movement, changing the luck], [judge a before-after claim, naming the missing comparison]]
+    notes: >
+      Read the three lines. Say that the last one is the one they will use again, in news, in reports and in their own
+      work. Nothing here needs coding. Every step also works without an AI, through the numbered menu.
+  - kind: predict
+    time: 1 min
+    title: Nobody is taught. What happens?
+    body:
+      - big: {value: "37.9 → ____", size: 88}
+      - text: {text: "The 20 lowest of 200 invented students, tested again a week later. Write your number now.", size: 26}
+    notes: >
+      Everyone writes one number before any result. Many write 37.9, because nothing changed. Learning alone: write it on
+      paper or type it into the menu, which saves it in MY-NOTES.txt and shows it beside the result.
+  - kind: demo
+    time: 2 min
+    title: Ask, and keep your guess first
+    body:
+      - paste: My guess for the 20 lowest on test 2 is ___. Run the experiment "worst" with that guess and show me the line you ran.
+    notes: >
+      Show this once with a free model in the kit folder. Point at the line the AI ran and at the numbers, not at its
+      explanation. Without AI: menu number 2. Ask learners what they would open to check the answer.
+  - kind: do
+    time: 8 min
+    title: "Part 1: the worst, measured again"
+    body:
+      - steps:
+          - [Guess, "a number, on paper"]
+          - [Run, "menu 1 and 2, or ask the AI"]
+          - [Compare, "your guess and the result"]
+    finish: "**Done: your guess and the result, side by side.**"
+    notes: >
+      Part 1 of the guide. Walk around and ask what the learner guessed and what they saw. The usual wrong answer is that the
+      students tried harder. In this invented world nobody tries: there is only skill and luck. Next slide only when most are done.
+  - kind: reveal
+    time: 2 min
+    title: "No teaching: 37.9 became 45.0"
+    split: 62
+    left:
+      - chart: {type: bar, categories: ["Test 1", "Test 2"], series_file: means.json,
+                alt: "Average points on two tests: the 20 lowest rise from 37.9 to 45.0, everyone stays near 58."}
+    right:
+      - big: {value: "+7.1", text: "points for the 20 lowest, with no help at all"}
+    foot: "200 invented students, seed 2026, kit/world.py"
+    notes: >
+      Ask everyone to look at their written number. The average of all students stays near 58, so the tests are not
+      easier or harder. Only the group that was picked for low scores moves. These students are invented; the mechanism is not.
+  - kind: idea
+    time: 1 min
+    title: A score is skill plus luck
+    body:
+      - diagram:
+          boxes:
+            - {id: skill, text: Skill, x: 0, y: 0}
+            - {id: luck, text: Luck, x: 0, y: 2.2, colour: red}
+            - {id: score, text: Score, x: 60, y: 1.1}
+          arrows:
+            - {from: skill, to: score}
+            - {from: luck, to: score, colour: red}
+    notes: >
+      Skill stays. Luck is new on every test day. If you pick the lowest scores, you pick people with little skill and also
+      people with a bad day. On the next test the bad day does not come back, so their average rises. Nothing pulls them.
+  - kind: check
+    time: 2 min
+    title: Test with no luck. Who moves?
+    body:
+      - text: "A: the 20 lowest still rise    B: nobody moves    C: the 20 lowest fall"
+    notes: >
+      Everyone shows A, B or C. The answer is B. Whoever says A still thinks of a force that pulls scores to the middle.
+      Ask them what differs between the first and the second test when there is no luck: nothing.
+  - kind: do
+    time: 6 min
+    title: "Part 2: change the luck"
+    body:
+      - steps:
+          - [Guess, "for luck 0, 4, 8 and 16"]
+          - [Run, "menu 3 to 6, or ask the AI"]
+          - [Say it, "the more luck, the ..."]
+    finish: "**Done: the sentence is finished.**"
+    notes: >
+      Part 2 of the guide. Who is quick also does the best scorers, menu 3. Ask pairs to say the sentence aloud before they read
+      the check in the guide. Late: skip this slide and show the next one.
+  - kind: reveal
+    time: 1 min
+    title: More luck, more movement
+    split: 66
+    left:
+      - chart: {type: bar, categories: ["0", "4", "8", "16"], series_file: luck.json,
+                alt: "Rise of the 20 lowest for luck of 0, 4, 8 and 16 points: 0, 3.7, 7.1 and 22 points."}
+    right:
+      - text: {text: "Luck on a test day, in points, and how far the 20 lowest rise. **With no luck: 0.**", size: 24}
+    foot: "One invented class of 200 for each amount of luck, same skills"
+    notes: >
+      The skills are identical in all four worlds, only the luck differs. With no luck the second score equals the first.
+      Real tests, ratings and blood pressure readings all have luck in them, so expect this wherever extremes are picked.
+  - kind: do
+    time: 8 min
+    title: "Part 3: a comparison group"
+    body:
+      - steps:
+          - [Guess, "the change with a useless programme"]
+          - [Run, "menu 7, then 8, or ask the AI"]
+          - [Judge, "what does before-after show?"]
+    finish: "**Done: one sentence on what a before-after change shows.**"
+    notes: >
+      Part 3 of the guide. The programme in step 3.1 adds nothing, and its group still improves. In step 3.2 it adds 5 points.
+      Ask which number they would believe, and why one school is not enough. Late: do only step 3.1.
+  - kind: reveal
+    time: 2 min
+    title: A useless programme still "works"
+    split: 50
+    left:
+      - big: {value: "+7.9", text: "average change, programme that adds 0 points"}
+    right:
+      - big: {value: "-0.1", colour: blue, text: "average difference from a group chosen by lot"}
+    foot: "1000 invented schools, 40 lowest scorers split into two groups of 20"
+    notes: >
+      Before-after alone says the programme works. The comparison group rose too, so the difference is about zero. Say also
+      that single studies scatter: 95 in 100 differences lie between -6.4 and +6.5 points, so one small study can mislead. A programme that truly adds 5 points stands out from luck in only 296 of 1000 schools.
+  - kind: reflect
+    time: 9 min
+    title: Where was the AI wrong? How did you know?
+    body:
+      - pairs:
+          - [Name one, "error, or a number you checked"]
+          - [Say how, "you checked: data or code"]
+          - [Decide, "what you will ask for next time"]
+    foot: "Free to use, change and share (AGPL-3.0)  ·  scirenity.com"
+    notes: >
+      Second short task first, five minutes alone. Then three minutes on this slide. It looked wrong is not a check; opening
+      the data or the code is. Learners without AI write about the guess that was furthest off. Return to the question on the board.
