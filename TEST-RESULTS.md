@@ -12,7 +12,7 @@ Version 1.0.0. The zip offered for download has SHA-256: f8726b631f6045428c9343d
 | The tests see faults: 11 planted ones, one at a time; and the tests written for the corrections fail on the version before them | Windows 11, copies of the source folder | LOCAL-OS | all seen failing | 2026-12-26 |
 | Slides: automatic check, then every slide looked at as a picture | Windows 11, hidden PowerPoint | LOCAL-OS | passed | 2026-12-26 |
 | `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 57 of 57 found (a first run missed 1, because a part had two "Check yourself" lines; the guide was changed) | 2026-12-26 |
-| Start file, then every check and the whole route without an AI, on the unpacked zip | fresh computers at GitHub: Mac with an Intel chip (macOS 15) and Windows Server 2025. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip except for the text of `TODO.md` | passed | 2026-12-26 |
+| Start file, then every check and the whole route without an AI, on the unpacked zip | fresh computers at GitHub: Mac with an Apple chip (macOS 26), Mac with an Intel chip (macOS 15), Windows Server 2025. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2026-12-26 |
 | An AI step on a Mac | | NOT RUN | | |
 | The warnings that Windows and Mac show for a downloaded file, seen by a person | | NOT RUN | | |
 | Steps 1.3, 2.1, 2.2, 3.1, 3.2 and two own ideas, asked with the requests of the guide | Windows 11, OpenCode | REAL-AI: deepseek-v4.1-flash-free, on the version before the last corrections | all 7 done; every number was the script's; it asked for a guess when one was missing. Step 3.2 and one own idea passed again on this version | 2026-12-26 |
