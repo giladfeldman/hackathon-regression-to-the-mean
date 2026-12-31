@@ -7,6 +7,7 @@ Rows dated 2026-12-31 or later were done with 1.0.1. What changed between the tw
 
 | What | Where | How we know | Result | Date |
 |---|---|---|---|---|
+| Start file, then every check and the whole route without an AI, on the unpacked zip of 1.0.1 | fresh computers at GitHub: Mac with an Apple chip, Mac with an Intel chip, Windows Server. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2027-01-01 |
 | Kit tests (25): the lesson holds with the new class; numbers in guide, tasks, key and slides match the code; the lesson plan adds up; damaged data, locked notes and wrong options are caught; all 11 menu entries | Windows 11, source folder | LOCAL-OS | passed | 2026-12-31 |
 | `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 63 of 63 found | 2026-12-31 |
 | Windows start file from the unpacked zip, folder with a space, then all 11 menu entries (route without an AI), no internet (dead proxy), no browser | Windows 11 | LOCAL-OS, started by a script with typed input, not clicked | passed: 10 results and the data check, no error | 2026-12-26 |
