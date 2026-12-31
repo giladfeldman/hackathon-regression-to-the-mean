@@ -22,7 +22,7 @@ def moves():
     for sd in (0, 4, 8, 16):
         rows = world.make(luck_sd=sd)
         s = world.summary(rows, world.lowest(rows, 20))
-        out[sd] = round(s["test2"] - s["test1"], 1)
+        out[sd] = float(world.one(s["test2"] - s["test1"]))
     return out
 
 
@@ -62,8 +62,8 @@ def main():
     rows = world.make()
     s = world.summary(rows, world.lowest(rows, 20))
     (ROOT / "slides" / "means.json").write_bytes((json.dumps([
-        {"name": "20 lowest", "values": [round(s["test1"], 1), round(s["test2"], 1)]},
-        {"name": "Everyone", "values": [round(s["everyone1"], 1), round(s["everyone2"], 1)]}]) + "\n").encode("utf-8"))
+        {"name": "20 lowest", "values": [float(world.one(s["test1"])), float(world.one(s["test2"]))]},
+        {"name": "Everyone", "values": [float(world.one(s["everyone1"])), float(world.one(s["everyone2"]))]}]) + "\n").encode("utf-8"))
     (ROOT / "slides" / "luck.json").write_bytes((json.dumps([{"name": "Points the 20 lowest rise", "values": list(moves().values())}]) + "\n").encode("utf-8"))
     print("wrote kit/data/scores.csv, slides/means.json, slides/luck.json")
 

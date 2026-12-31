@@ -28,6 +28,11 @@ def read(f):
     return (ROOT / f).read_text(encoding="utf-8")
 
 
+def rtm_done(folder):
+    """The runs that the notes in this folder hold."""
+    return re.findall(r"^--- (\w+) \(", (folder / "MY-NOTES.txt").read_text(encoding="utf-8"), re.M)
+
+
 def output(*args):
     """What the learner sees, without touching anybody's notes."""
     old, rtm.NOTES = rtm.NOTES, Path(tempfile.gettempdir()) / "rtm-test-notes.txt"
@@ -69,34 +74,54 @@ class Lesson(unittest.TestCase):
             self.assertGreater(mean(gains), effect + 5)
 
 
+class Typical(unittest.TestCase):
+    """The class that every number in the guide comes from must not mislead by its own luck."""
+    def test_the_extremes_move_about_as_far_as_in_other_classes(self):
+        def moves(rows):
+            return [mean(b - a for _, a, b in pick(rows, 20)) for pick in (world.lowest, world.highest)]
+        many = [moves(world.make(seed=50_000 + 2 * s)) for s in range(1000)]
+        for mine, others in zip(moves(world.make()), zip(*many)):
+            self.assertLess(abs(mine - mean(others)), .7)
+
+    def test_who_is_picked_does_not_hang_on_a_tie(self):
+        rows = world.make()
+        for picker, i in ((world.lowest, 5), (world.lowest, 20), (world.highest, 20), (world.lowest, 40)):
+            order = picker(rows, 200)
+            self.assertNotEqual(order[i - 1][1], order[i][1], (picker.__name__, i))
+
+    def test_halves_are_rounded_as_on_paper(self):
+        self.assertEqual([world.one(x) for x in (3.25, 6.45, 69.75, -.85, -.04, 0)], ["3.3", "6.5", "69.8", "-0.9", "0.0", "0.0"])
+        self.assertEqual([world.one(x, True) for x in (3.25, -.85, 0)], ["+3.3", "-0.9", "+0.0"])
+
+
 class Numbers(unittest.TestCase):
     def test_the_guide_shows_what_the_code_prints(self):
         guide = read("LEARN.md")
         worst, best = output("worst"), output("best")
-        for n in ("37.9", "45.0", "58.3", "58.6", "15 went up, 5 went down"):
+        for n in ("42.3", "52.2", "60.4", "59.9", "17 went up, 2 went down, 1 stayed"):
             self.assertIn(n, worst)
-        for text in ("37.9 on test 1 and 45.0 on test 2", "58.3 and then 58.6", "15 went up and 5 went down"):
+        for text in ("42.3 on test 1 and 52.2 on test 2", "60.4 and then 59.9", "17 went up, 2 went down and 1 stayed the same"):
             self.assertIn(text, guide)
-        self.assertIn("79.6   test 2 average 64.4", best)
-        self.assertIn("19 went down", best)
-        self.assertIn("79.6 on test 1 and 64.4 on test 2", guide)
-        for luck, said in ((4, "luck 4 they rise from 41.7 to 45.4"), (8, "with luck 8 from 37.9 to 45.0"), (16, "with luck 16 from 26.9 to 48.9")):
+        self.assertIn("79.7   test 2 average 69.8", best)
+        self.assertIn("2 went up, 18 went down", best)
+        self.assertIn("79.7 on test 1 and 69.8 on test 2", guide)
+        for luck, said in ((4, "luck 4 they rise from 46.7 to 49.9"), (8, "with luck 8 from 42.3 to 52.2"), (16, "with luck 16 from 30.6 to 55.6")):
             a, b = re.findall(r"from (\d+\.\d) to (\d+\.\d)", said)[0]
             self.assertIn(f"test 1 average {a}   test 2 average {b}", output("luck", "--luck", str(luck)))
             self.assertIn(said, guide)
         zero, five = output("compare", "--effect", "0"), output("compare", "--effect", "5")
-        for n in ("change +8.6", "change +7.6", "two changes: +1.0", "average +7.9", "average -0.1", "-6.4 and +6.5"):
+        for n in ("change +8.4", "change +7.0", "two changes: +1.4", "average +7.9", "average -0.1", "-6.4 and +6.5"):
             self.assertIn(n, zero)
-        for n in ("change +13.6", "two changes: +6.0", "average +4.9", "-1.4 and +11.5"):
+        for n in ("change +13.4", "two changes: +6.4", "average +4.9", "-1.4 and +11.5"):
             self.assertIn(n, five)
-        for text in ("changes by +8.6, without it by +7.6", "averages +7.9", "averages -0.1", "+13.6 with the programme", "between -1.4 and +11.5"):
+        for text in ("changes by +8.4, without it by +7.0", "averages +7.9", "averages -0.1", "+13.4 with the programme", "between -1.4 and +11.5"):
             self.assertIn(text, guide)
 
     def test_five_by_hand(self):
         rows = world.lowest(rtm.load(), 5)
-        self.assertEqual((mean(r[1] for r in rows), mean(r[2] for r in rows)), (31.2, 45.6))
-        self.assertIn("test 1 average 31.2, test 2 average 45.6", read("answers/tasks-key.md"))
-        self.assertEqual(rows[0], ("S105", 28, 42))
+        self.assertEqual((mean(r[1] for r in rows), mean(r[2] for r in rows)), (34.6, 45.2))
+        self.assertIn("test 1 average 34.6, test 2 average 45.2", read("answers/tasks-key.md"))
+        self.assertEqual(rows[0], ("S101", 29, 32))
         self.assertEqual(sum(r[2] < r[1] for r in rows), 1)
 
     def test_the_two_tasks_show_the_simulated_numbers(self):
@@ -109,16 +134,16 @@ class Numbers(unittest.TestCase):
             diff = (numbers["prog2"] - numbers["prog1"]) - (numbers["ctrl2"] - numbers["ctrl1"])
             self.assertIn(f"({numbers['prog2'] - numbers['prog1']:+d} against {numbers['ctrl2'] - numbers['ctrl1']:+d}, a difference of {diff})", key)
             self.assertEqual(numbers["by_luck"], 1)      # "came up once"
-            self.assertRegex(text, r"another\s+1000 times, on the computer: a difference this large came up once")
+            self.assertRegex(text, r"another\s+1000 times, on the computer: a difference this large, in either direction, came up once")
         self.assertIn("a week later they averaged {picked2}".format(**make_data.task_numbers()["after"]), read("tasks/after.md"))
 
     def test_slides_show_the_data(self):
         rows = rtm.load()
         s = world.summary(rows, world.lowest(rows, 20))
-        self.assertEqual(json.loads(read("slides/means.json"))[0]["values"], [round(s["test1"], 1), round(s["test2"], 1)])
+        self.assertEqual(json.loads(read("slides/means.json"))[0]["values"], [float(world.one(s["test1"])), float(world.one(s["test2"]))])
         self.assertEqual(json.loads(read("slides/luck.json"))[0]["values"], list(make_data.moves().values()))
         deck = read("slides/deck.yaml")
-        for n in (f"{s['test1']:.1f}", f"{s['test2']:.1f}", f"+{s['test2'] - s['test1']:.1f}", "+7.9", "-0.1", "-6.4 and +6.5"):
+        for n in (world.one(s["test1"]), world.one(s["test2"]), world.one(s["test2"] - s["test1"], True), "+7.9", "-0.1", "-6.4 and +6.5"):
             self.assertIn(n, deck)
 
 
@@ -201,6 +226,10 @@ class Kit(unittest.TestCase):
             notes = (folder / "MY-NOTES.txt").read_text(encoding="utf-8")
             self.assertTrue(notes.startswith("my own line\n"))
             self.assertIn("My guess first: 41", notes)
+            self.run_kit(folder, "rtm.py", "five", "--guess", "up\n--- best (2026-01-01)")
+            self.assertNotIn("best", rtm_done(folder))
+            self.run_kit(folder, "menu.py", typed="3\n\n0\n")
+            self.assertIn("No guess written: skip", (folder / "MY-NOTES.txt").read_text(encoding="utf-8"))
 
     def test_every_menu_entry_runs_and_closed_input_ends_it(self):
         with tempfile.TemporaryDirectory() as t:

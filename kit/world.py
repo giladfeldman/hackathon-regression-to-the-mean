@@ -3,14 +3,22 @@
 Each made-up student has a skill that does not change. A test score is that skill plus luck on the day.
 Nobody is taught or treated between test 1 and test 2.
 """
+import functools
+import math
 import random
 from statistics import mean
 
-SEED = 2026          # the same seed gives the same students
+SEED = 22893         # the same seed gives the same students. Chosen because in this class the extremes move about as far as in the average of many classes
 STUDENTS = 200
 MEAN = 60            # average skill, in points
 SKILL_SD = 8         # how much students differ in skill
 LUCK_SD = 8          # how much one test day adds or takes away
+
+
+def one(x, sign=False):
+    """One digit after the point, with halves rounded up as on paper (Python alone would write 6.45 as 6.5 and 3.25 as 3.2)."""
+    v = math.copysign(math.floor(abs(x) * 10 + .5 + 1e-9) / 10, x) + 0.0
+    return f"{v:+.1f}" if sign else f"{v:.1f}"
 
 
 def make(seed=SEED, n=STUDENTS, luck_sd=LUCK_SD):
@@ -57,6 +65,7 @@ def one_study(rows, effect, seed, k=40):
             "b2": mean(r[2] for r in b), "gain_a": gain_a, "gain_b": gain_b, "difference": gain_a - gain_b}
 
 
+@functools.lru_cache(maxsize=None)
 def many_studies(effect, times=1000):
     """The same study in `times` new invented schools: gain with the programme only, and difference from the comparison group."""
     gains, differences = [], []

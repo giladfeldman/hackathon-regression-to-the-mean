@@ -21,6 +21,7 @@ from statistics import mean
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world  # noqa: E402
+from world import one  # noqa: E402
 
 KIT = Path(__file__).resolve().parent
 NOTES = KIT.parent / "MY-NOTES.txt"
@@ -73,8 +74,8 @@ def restore():
 
 
 def group_lines(s, name):
-    return [f"Everyone:                    test 1 average {s['everyone1']:.1f}   test 2 average {s['everyone2']:.1f}",
-            f"The {s['n']} {name} on test 1:  test 1 average {s['test1']:.1f}   test 2 average {s['test2']:.1f}",
+    return [f"Everyone:                    test 1 average {one(s['everyone1'])}   test 2 average {one(s['everyone2'])}",
+            f"The {s['n']} {name} on test 1:  test 1 average {one(s['test1'])}   test 2 average {one(s['test2'])}",
             f"Of these {s['n']}: {s['up']} went up, {s['down']} went down, {s['same']} stayed the same.",
             "Nobody was taught or treated between the two tests."]
 
@@ -96,7 +97,7 @@ def best(o, rows):
 def luck(o, _):
     rows = world.make(luck_sd=o.luck)
     s = world.summary(rows, world.lowest(rows, 20))
-    return [f"Luck on a test day: {o.luck} points (the data file uses {world.LUCK_SD}). Same students, same skills."] + group_lines(s, "lowest")
+    return [f"Luck on a test day: {o.luck} points (the data file uses {world.LUCK_SD}). Same 200 students, same skills. The 20 lowest are not the same people in every world: with more luck, the lowest scores are lower."] + group_lines(s, "lowest")
 
 
 def compare(o, rows):
@@ -104,13 +105,13 @@ def compare(o, rows):
     gains, diffs = world.many_studies(o.effect)
     (g_low, g_high), (d_low, d_high) = world.middle95(gains), world.middle95(diffs)
     return [f"The 40 lowest on test 1 were split by lot into two groups of 20. True effect of the programme: {o.effect} points.",
-            f"With the programme:     before {r['a1']:.1f}   after {r['a2']:.1f}   change {r['gain_a']:+.1f}",
-            f"Without the programme:  before {r['b1']:.1f}   after {r['b2']:.1f}   change {r['gain_b']:+.1f}",
-            f"Difference between the two changes: {r['difference']:+.1f}",
+            f"With the programme:     before {one(r['a1'])}   after {one(r['a2'])}   change {one(r['gain_a'], True)}",
+            f"Without the programme:  before {one(r['b1'])}   after {one(r['b2'])}   change {one(r['gain_b'], True)}",
+            f"Difference between the two changes: {one(r['difference'], True)}",
             "",
             "The same study in 1000 new invented schools:",
-            f"  change with the programme alone: average {mean(gains):+.1f}, 95 in 100 between {g_low:+.1f} and {g_high:+.1f}",
-            f"  difference from the comparison:  average {mean(diffs):+.1f}, 95 in 100 between {d_low:+.1f} and {d_high:+.1f}"] + found(o.effect, diffs)
+            f"  change with the programme alone: average {one(mean(gains), True)}, 95 in 100 between {one(g_low, True)} and {one(g_high, True)}",
+            f"  difference from the comparison:  average {one(mean(diffs), True)}, 95 in 100 between {one(d_low, True)} and {one(d_high, True)}"] + found(o.effect, diffs)
 
 
 def found(effect, diffs):
@@ -118,8 +119,9 @@ def found(effect, diffs):
     if not effect:
         return []
     low, high = world.middle95(world.many_studies(0)[1])
-    return ["", f"A programme that adds 0 points gives differences between {low:+.1f} and {high:+.1f} in 95 of 100 schools: that is luck alone.",
-            f"This programme gave more than {high:+.1f} in {sum(d > high for d in diffs)} of the 1000 schools. In the others, one study could not tell it from luck."]
+    return ["", f"A programme that adds 0 points gives differences between {one(low, True)} and {one(high, True)} in 95 of 100 schools: that is luck alone.",
+            f"This programme gave more than {one(high, True)} in {sum(d > high for d in diffs)} of the 1000 schools, a difference that luck alone rarely gives.",
+            "In the other schools the difference was one that luck alone gives too. That is unclear evidence, not evidence that the programme does nothing."]
 
 
 COMMANDS = {"five": five, "worst": worst, "best": best, "luck": luck, "compare": compare}
@@ -157,7 +159,8 @@ def done():
 
 def note(what, guess, lines):
     """Adds to the learner's own notes; never overwrites them. Returns what the learner must know, or ''."""
-    label = "My guess this time (I had already seen a result of this step)" if what in done() else "My guess first"
+    guess = " ".join(guess.split())
+    label = "No guess written" if guess == "skip" else "My guess this time (I had already seen a result of this step)" if what in done() else "My guess first"
     text = f"\n--- {what} ({date.today().isoformat()})\n{label}: {guess}\n" + "\n".join(lines) + "\n"
     for p in (NOTES, NOTES.with_name("MY-NOTES-2.txt")):
         if readable(p) is None:

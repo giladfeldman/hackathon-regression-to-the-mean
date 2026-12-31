@@ -20,15 +20,15 @@ CHOICES = [
     ("Your own idea: pick another number of lowest scorers", ["worst", "--pick"], "Will they move further than the 20, or less far?", ""),
     ("Put the original data file back", None, "", ""),
 ]
-ASK = {"--split": ("Which draw? 1 is the one of step 3.1; try 2, 3 or another number: ", 1, 10**6),
-       "--pick": ("How many students, from 2 to 100? ", 2, 100)}
+ASK = {"--split": ("Which draw? Type 2, 3 or another number (1 was the one of step 3.1): ", 2, 10**6),
+       "--pick": ("How many students, from 2 to 100? (Step 1.3 had 20.) ", 2, 100)}
 
 
 def number(question, low, high):
     """A whole number between low and high; asks again until it is one."""
     while True:
         said = input(question).strip()
-        if said.isdecimal() and low <= int(said) <= high:
+        if said.isdecimal() and len(said) < 9 and low <= int(said) <= high:
             return int(said)
         print(f"Please type a whole number from {low} to {high}.")
 
@@ -44,7 +44,7 @@ def main():
             n = input("Number: ").strip()
             if n == "0":
                 return 0
-            if not n.isdecimal() or not 1 <= int(n) <= len(CHOICES):
+            if not n.isdecimal() or len(n) > 3 or not 1 <= int(n) <= len(CHOICES):
                 print("That is not one of the numbers.")
                 continue
             _, args, question, _ = CHOICES[int(n) - 1]
@@ -52,7 +52,7 @@ def main():
                 print("\n" + rtm.restore())
                 continue
             args = args + [str(number(*ASK[args[-1]]))] if args[-1] in ASK else args
-            guess = input(f"Your guess first. {question}\nGuess (or Enter to skip): ").strip() or "skip"
+            guess = input(f"Your guess first. {question}\nGuess (Enter without a guess skips it; then you have nothing to compare the result with): ").strip() or "skip"
         except (EOFError, KeyboardInterrupt):
             return 0
         except OSError:

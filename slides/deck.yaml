@@ -29,10 +29,10 @@ slides:
     time: 1 min
     title: Nobody is taught. What happens?
     body:
-      - big: {value: "37.9 → ____", size: 88}
+      - big: {value: "42.3 → ____", size: 88}
       - text: {text: "The 20 lowest of 200 invented students, tested again a week later. Write your number now.", size: 26}
     notes: >
-      Everyone writes one number before any result. Many write 37.9, because nothing changed. Learning alone: write it on
+      Everyone writes one number before any result. Many write 42.3, because nothing changed. Learning alone: write it on
       paper or type it into the menu, which saves it in MY-NOTES.txt and shows it beside the result.
   - kind: demo
     time: 2 min
@@ -56,17 +56,18 @@ slides:
       students tried harder. In this invented world nobody tries: there is only skill and luck. Next slide only when most are done.
   - kind: reveal
     time: 2 min
-    title: "No teaching: 37.9 became 45.0"
+    title: "No teaching: 42.3 became 52.2"
     split: 62
     left:
       - chart: {type: bar, categories: ["Test 1", "Test 2"], series_file: means.json,
-                alt: "Average points on two tests: the 20 lowest rise from 37.9 to 45.0, everyone stays near 58."}
+                alt: "Average points on two tests: the 20 lowest rise from 42.3 to 52.2, everyone stays near 60."}
     right:
-      - big: {value: "+7.1", text: "points for the 20 lowest, with no help at all"}
-    foot: "200 invented students, seed 2026, kit/world.py"
+      - big: {value: "+9.9", text: "points for the 20 lowest, with no help at all"}
+    foot: "200 invented students, seed 22893, kit/world.py"
     notes: >
-      Ask everyone to look at their written number. The average of all students stays near 58, so the tests are not
-      easier or harder. Only the group that was picked for low scores moves. These students are invented; the mechanism is not.
+      Ask everyone to look at their written number. The average of all students stays near 60, so the tests are not
+      easier or harder. Only the group that was picked for low scores moves. These students are invented; the mechanism is not. Another
+      class would move a different amount: usually between 5 and 15 points, about 10 on average.
   - kind: idea
     time: 1 min
     title: A score is skill plus luck
@@ -108,12 +109,13 @@ slides:
     split: 66
     left:
       - chart: {type: bar, categories: ["0", "4", "8", "16"], series_file: luck.json,
-                alt: "Rise of the 20 lowest for luck of 0, 4, 8 and 16 points: 0, 3.7, 7.1 and 22 points."}
+                alt: "Rise of the 20 lowest for luck of 0, 4, 8 and 16 points: 0, 3.3, 9.9 and 25 points."}
     right:
       - text: {text: "Luck on a test day, in points, and how far the 20 lowest rise. **With no luck: 0.**", size: 24}
     foot: "One invented class of 200 for each amount of luck, same skills"
     notes: >
-      The skills are identical in all four worlds, only the luck differs. With no luck the second score equals the first.
+      The 200 students and their skills are identical in all four worlds, only the luck differs. The 20 lowest are not the same
+      people each time: with more luck the lowest scores are lower and hold more bad luck. With no luck the second score equals the first.
       Real tests, ratings and blood pressure readings all have luck in them, so expect this wherever extremes are picked.
   - kind: do
     time: 8 min
@@ -138,7 +140,7 @@ slides:
     foot: "1000 invented schools, 40 lowest scorers split into two groups of 20"
     notes: >
       Before-after alone says the programme works. The comparison group rose too, so the difference is about zero. Say also
-      that single studies scatter: 95 in 100 differences lie between -6.4 and +6.5 points, so one small study can mislead. A programme that truly adds 5 points stands out from luck in only 296 of 1000 schools.
+      that single studies scatter: 95 in 100 differences lie between -6.4 and +6.5 points, so one small study can mislead. A programme that truly adds 5 points stands out from luck in only 296 of 1000 schools; the others are unclear evidence, not evidence of no effect.
   - kind: reflect
     time: 9 min
     title: Where was the AI wrong? How did you know?

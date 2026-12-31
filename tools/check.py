@@ -210,6 +210,24 @@ def learn(r):
             yield f"LEARN.md lacks the section '{h}'"
 
 
+NAMED = re.compile(r"`((?:kit|slides|answers|tasks|share|tools|build|start|tests|free-ai|docs)/[\w./*-]*[\w*]\.\w+|[A-Z][A-Z-]+\.(?:md|cmd|command)|(?:LEARN|TEACH)\.docx)`")
+
+
+@check("named-files", "L5 G4", [append("LEARN.md", "\nOpen `kit/not-there.txt`.\n"), append("THIRD-PARTY.md", "\n| `slides/gone.pdf` | x | y | z |\n"),
+                                append("LEARN.md", "\nOpen `tools/check.py`.\n"), append("LEARN.md", "\nOpen `docs/*.pdf`.\n"), append("LEARN.md", "\nOpen `GONE.md`.\n")])
+def named_files(r):
+    """A text must not send people to a file that is not there; and what the learner's guide names must be in the zip."""
+    leave = r.cfg.get("zip", {}).get("leave_out", [])
+    for f in ("README.md", "LEARN.md", "TEACH.md", "THIRD-PARTY.md", "TODO.md", *r.cfg.get("learner_docs", [])):
+        for name in dict.fromkeys(NAMED.findall(r.read(f))):
+            if r.allowed("named-files", f, name):
+                continue
+            if not any(fnmatch.fnmatch(x if "/" in name else x.split("/")[-1], name) for x in r.files):
+                yield f"{f} names `{name}`, which does not exist"
+            elif f in r.cfg.get("learner_docs", []) and (name.startswith(("tools/", "build/", "tests/")) or any(fnmatch.fnmatch(name, x) for x in leave)):
+                yield f"{f} names `{name}`, which is not in the zip that learners have"
+
+
 @check("teach", "R4", [edit("TEACH.md", "## Minute plan", "## Plan"), edit("TEACH.md", "## Five questions after class", "## End")])
 def teach(r):
     t = r.read("TEACH.md")

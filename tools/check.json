@@ -1,6 +1,6 @@
 {
  "name": "regression-to-the-mean",
- "version": "1.0.0",
+ "version": "1.0.1",
  "learner_docs": [
   "LEARN.md",
   "tasks/before.md",
@@ -10,7 +10,8 @@
  "sites": [
   "scirenity.com",
   "github.com",
-  "opencode.ai", "orcid.org"
+  "opencode.ai", "orcid.org",
+  "doi.org"
  ],
  "video": "",
  "not_supported": {},

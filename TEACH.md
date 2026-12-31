@@ -13,7 +13,7 @@ Decide who works alone and who in pairs. Print `tasks/before.docx` and `tasks/af
 |---|---|---|---|
 | 0-6 | slide 1, `tasks/before`, silent | the paper is filled in | hand it out the day before |
 | 6-11 | slides 2-5: did the help work, goals, your guess, how to ask the AI | everyone has a number on paper | skip slide 3 |
-| 11-19 | slide 6: Part 1 | the 20 lowest: 37.9, then 45.0 | show step 1.2 yourself |
+| 11-19 | slide 6: Part 1 | the 20 lowest: 42.3, then 52.2 | show step 1.2 yourself |
 | 19-24 | slides 7-9: the result, skill and luck, the vote | "with no luck, nobody moves" | skip the vote |
 | 24-31 | slides 10-11: Part 2, more luck | the more luck, the more movement | show slide 11 only |
 | 31-41 | slides 12-13: Part 3, the comparison | a programme with no effect still "raises" scores | do only step 3.1 |
@@ -21,12 +21,13 @@ Decide who works alone and who in pairs. Print `tasks/before.docx` and `tasks/af
 
 ## When the AI or the network fails
 A whole class shares one internet address, so a free AI can stop for everyone at once. Switch to another free service, or let
-learners use *Without the AI* in each step: the menu from the start file needs no internet. More than 10 minutes stuck: go on without it.
+learners use *Without the AI* in each step: the menu from the start file needs no internet once it has started on that computer (the first start may download Python). More than 10 minutes stuck: go on without it.
 
 ## Answers
 Everything is in `answers/`, and learners have it too. The key holds both short tasks, the numbers of every step and the usual wrong beliefs.
+The class in the kit was chosen because it is typical: its lowest rise and its highest fall about as far as the average of many invented classes (about 10 points). Another class would give other numbers.
 The wrong belief to listen for: "they improved, so the help worked", and its cousin "praise makes people worse, blame makes them better":
-Tversky and Kahneman describe flight instructors who believed this (1974, *Science*, 185, 1124-1131).
+Tversky and Kahneman describe flight instructors who believed this (1974, *Science*, 185, 1124-1131, https://doi.org/10.1126/science.185.4157.1124).
 
 ## Assessment
 Points for reasons and for checks that were written down, not for finding everything.

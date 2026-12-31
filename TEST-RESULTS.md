@@ -1,9 +1,14 @@
 # What was tested, and what was not
 
-Version 1.0.0. The zip offered for download has SHA-256: f8726b631f6045428c9343d6b82414828020bc8c4f4fdf959d1eae3ecdec3f99
+Version 1.0.1. The zip offered for download has SHA-256: f56cf16786a4eb12d232f9c69c6c9e8bae8affd57ace23d79dc44bb3047cff7e
+
+Which version a row is about: rows dated 2026-12-26 were done with version 1.0.0 or a build before it, and were not repeated unless a later row says so.
+Rows dated 2026-12-31 or later were done with 1.0.1. What changed between the two: `CHANGELOG.md`.
 
 | What | Where | How we know | Result | Date |
 |---|---|---|---|---|
+| Kit tests (25): the lesson holds with the new class; numbers in guide, tasks, key and slides match the code; the lesson plan adds up; damaged data, locked notes and wrong options are caught; all 11 menu entries | Windows 11, source folder | LOCAL-OS | passed | 2026-12-31 |
+| `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 63 of 63 found | 2026-12-31 |
 | Windows start file from the unpacked zip, folder with a space, then all 11 menu entries (route without an AI), no internet (dead proxy), no browser | Windows 11 | LOCAL-OS, started by a script with typed input, not clicked | passed: 10 results and the data check, no error | 2026-12-26 |
 | Mac start file, one menu entry | Git Bash 5.3 on Windows | STAND-IN | passed | 2026-12-26 |
 | Start file copied alone, as when started inside the zip | Windows 11 | LOCAL-OS, on an earlier build of this version | said to unpack first | 2026-12-26 |

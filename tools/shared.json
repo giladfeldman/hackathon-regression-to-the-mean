@@ -1,15 +1,15 @@
 {
  "version": "1.0",
  "files": {
-  "tools/check.py": "d2d458a2afd42a61bcb734e75b40a0a770ae4f18917142d9a41133edba834642",
+  "tools/check.py": "0f85ddd70b4d5ce94b92dca6d8efd4b0908f0ebaa78e626b225277243c66b164",
   "tools/words.json": "f2c3bbd726123caab66ba7d32021ce8cc554248edefdee4b079ba464627ad237",
   "tools/build_zip.py": "3340d5313eb7f8f748325a5b59fa48575dc329b8beef410e4e5c954bd344019e",
   "tools/word_copies.py": "3778d2bf5d551c6183c672e3215b42f407793121bba3be5c52904107c60f3c7e",
   "START-WINDOWS.cmd": "36e9e952e2b77265d4ebc89b0b8eaa2f5007760a7350807134e089c2bc0e6400",
   "START-MAC.command": "6f1fa965e616fd03c71625343fbca9859711ac3f4d114acc0ff48f7904e8d85e",
-  "start/start.py": "cc9de1af126b70e29d7ae77fa3fd58b6a9a7e0929b9c1b384dfa294b64063565",
+  "start/start.py": "ae0d41c9a90230236878871ef981e93e46afc9cbadb19bb9cbee7a0e5300c6c2",
   "share/message.json": "5144cb1d0ac0936cc22e6cd745858b871a961920cf5f9b1b6813748838146cfd",
-  "share/privacy.py": "5b37f8d91cfdceb54943ed76a10072fddb5a1ad05bccdd7a4689b7c75e224ccb",
+  "share/privacy.py": "d6d0cb66b9097ccc66c0360a0e3d13cc3a9bb745400ab683e93df99e738ddaa9",
   "share/share.py": "1355ba371a6289bef08840281e1ecd1088b633ec43fa20ea1f05f09b35876f2a",
   "CONTRIBUTING.md": "bbc643a6ca00b75e6f796a4641915e690ff3823699318e3d04380be534c164d1",
   "CODE_OF_CONDUCT.md": "4723dc8b6df2ff0208281a1de171de20948a28122f35bc6785933d96c69cbd30",
@@ -35,7 +35,7 @@
   "slides/system/template.pptx": "34bc7fe02290483544ebbad2ceeaaa4bea3ee9ca798ccf8f2a51d71ae712e1ca",
   "slides/system/HOW-TO.md": "c80e5cbc0078d847ecf9aa3406c809f53a35ab9e7b1c090848135ecbbb29256f",
   "tools/md_to_docx.py": "e65fd0f6683bb60d4fbe59e857162dade7ace50520ef5f97298b0f19f55f9093",
-  "free-ai.json": "0c16be1bba573eef6504a14a8f573069445060701a2b97ab668948c2f0ff5544",
-  "free-ai/free_ai.py": "f0f126fe77ad13ba2f5a6b6a6fde16502c59f8c72a9214e871ec62061c65027e"
+  "free-ai.json": "ec303d4a68e4aa102fe620dab02ab569409f8575520b990c16be0702c888d957",
+  "free-ai/free_ai.py": "92b50505dbb6fa70807ba73c1ecfb6988933c72a9dda12d092e14df282f436ca"
  }
 }

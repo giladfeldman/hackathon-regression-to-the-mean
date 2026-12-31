@@ -1,6 +1,6 @@
 {
  "version": 24,
- "updated": "2026-12-20",
+ "updated": "2026-12-26",
  "opencode_free": [
   "deepseek-v4.1-flash-free",
   "mimo-v2.6-flash-free",
@@ -15,12 +15,6 @@
   "crouton-alpha-free"
  ],
  "providers": [
-  {
-   "id": "openrouter",
-   "name": "OpenRouter",
-   "key_page": "https://openrouter.ai/keys",
-   "signup": "email"
-  },
   {
    "id": "groq",
    "name": "Groq",
@@ -68,15 +62,6 @@
     "thinkingmachines/inkling-2-small",
     "thinkingmachines/inkling-2-mini",
     "qwen/qwen4-35b-a3b"
-   ]
-  },
-  {
-   "id": "requesty",
-   "name": "Requesty",
-   "key_page": "https://app.requesty.ai/api-keys",
-   "signup": "email",
-   "free_models": [
-    "nvidia/nemotron-3-ultra-550b-a55b"
    ]
   },
   {

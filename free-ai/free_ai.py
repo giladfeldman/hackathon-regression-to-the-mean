@@ -24,6 +24,7 @@ MAX_BYTES = 40_000
 HOSTS = {"openrouter": "openrouter.ai", "groq": "console.groq.com", "google": "aistudio.google.com", "nvidia": "build.nvidia.com",
          "requesty": "app.requesty.ai", "zai": "z.ai", "cloudflare-workers-ai": "dash.cloudflare.com", "sambanova": "cloud.sambanova.ai",
          "cohere": "dashboard.cohere.com", "cerebras": "cloud.cerebras.ai", "mistral": "console.mistral.ai"}
+SIGNUP = {"email": "an e-mail address", "google": "a Google account", "email+phone": "an e-mail address and a phone number"}
 OPENCODE = re.compile(r"[a-z0-9][a-z0-9._-]{0,60}-free")
 NAME = re.compile(r"@?[A-Za-z0-9][\w./:-]{0,79}")
 PLAIN = re.compile(r"[^<>{}\x00-\x1f]{1,300}")
@@ -156,7 +157,7 @@ def main(a):
         for s, m in models(d):
             print(f"  {s}/{m}")
         for p in (p for p in d["providers"] if any(s == p["id"] for s, _ in models(d))):
-            print(f"  {p['name']}: free key at {p['key_page']}")
+            print(f"  {p['name']}: free key at {p['key_page']} (it asks for: {SIGNUP.get(p.get('signup'), 'an account')})")
     elif a[:1] == ["next"] and len(a) == 2:
         n = next_model(a[1])
         print("/".join(n) if n else "no other free model is on the list; use the way without the AI")

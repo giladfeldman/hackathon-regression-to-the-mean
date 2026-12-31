@@ -20,7 +20,7 @@ Without your yes, this kit sends nothing to us.
 ## The question at the start
 The first time you start a hackathon of this course, a page on your own computer asks whether it may send short messages about how it
 goes. Yes and No are equal, and neither is chosen for you. No answer means no. {m['why']} The hackathon works the same either way.
-One answer counts for all hackathons of the course. After a yes or a no we ask again only if what is sent changes. If you do not answer, the
+One answer counts for all hackathons of the course. After a yes we ask again only if what is sent changes; after a no we do not ask again. If you do not answer, the
 question comes again the next time you start.
 
 **Each message contains exactly this, and only the day it arrived is kept with it:**
@@ -32,7 +32,7 @@ question comes again the next time you start.
 **Never:**
 {never}
 
-A copy of each message is saved on your computer in the folder `sent`, so you can read it.
+A copy of each message is saved on your computer in the folder `sent` just before it goes out, so you can read it. A message that did not arrive has a copy there too.
 
 **Change your mind:** ask the AI in the kit to turn sharing off, or run `python {tool} off`, or set `HACKATHON_SHARE=off`. Messages that were
 already sent cannot be found again, because nothing in them points to you.
@@ -52,6 +52,7 @@ store that address. Only the course author can read the database. We use it to r
 ## Looking for a newer list of free models
 At the start the kit fetches one small public file from GitHub, whatever you answered, to see which AI models are free now. Nothing about you or
 your work is sent with it. GitHub sees your internet address, as with any page you open there. Without internet the kit uses its own list.
+If this computer has the helper program `uv`, the start file uses it, and `uv` may download Python from its makers the first time.
 
 ## The AI service you use
 The AI in the kit is a service of another company that you choose. It receives what you write to it and the files you let it
