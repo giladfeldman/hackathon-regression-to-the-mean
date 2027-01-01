@@ -8,6 +8,7 @@ Rows dated 2026-12-31, and rows that name 1.0.1, were done with 1.0.1; rows that
 | What | Where | How we know | Result | Date |
 |---|---|---|---|---|
 | Kit tests (26): as below, and every tie that changes a printed number is named in the guide | Windows 11, source folder of 1.0.2 | LOCAL-OS | passed | 2027-01-01 |
+| Start file, then every check and the whole route without an AI, on the unpacked zip of 1.0.2 | fresh computers at GitHub: Mac with an Apple chip (macOS 26), Mac with an Intel chip (macOS 15), Windows Server 2025. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2027-01-01 |
 | Start file, then every check and the whole route without an AI, on the unpacked zip of 1.0.1 | fresh computers at GitHub: Mac with an Apple chip, Mac with an Intel chip, Windows Server. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2027-01-01 |
 | Kit tests (25): the lesson holds with the new class; numbers in guide, tasks, key and slides match the code; the lesson plan adds up; damaged data, locked notes and wrong options are caught; all 11 menu entries | Windows 11, source folder | LOCAL-OS | passed | 2026-12-31 |
 | `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 63 of 63 found | 2026-12-31 |
