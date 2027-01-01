@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.3 (2027-01-01)
+What a first user of the newer hackathons stumbled over, corrected here too:
+- The answers to *Check yourself* stand at the end of the guide, not next to the question.
+- The guide says that the first start asks about anonymous reports.
+- Whoever contributes also allows the author to license the part commercially, as the README offers (`CONTRIBUTING.md`).
+
 ## 1.0.2 (2027-01-01)
 Corrections after a second outside review:
 - "More than +6.5" now counts only differences above 6.5: 289 of 1000 schools, not 296. The computer had stored some differences of exactly 6.5 as a little more than the limit.

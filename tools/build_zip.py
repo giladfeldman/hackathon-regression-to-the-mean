@@ -20,7 +20,7 @@ TAKE = ["kit/*", "slides/[!/]*.pptx", "slides/[!/]*.pdf", "answers/*", "tasks/*"
         "THIRD-PARTY.md", "START-*", "README.md", "TODO.md", "CITATION.cff"]
 LEAVE = ["*__pycache__*", "*.pyc", "share/sent/*", "*/.DS_Store", "*Thumbs.db", "*~$*", "start/release.json", "start/started.txt"]
 CRLF, UNIX = (".cmd", ".bat"), (".sh", ".command")
-TEXT = (".md", ".txt", ".py", ".r", ".rmd", ".qmd", ".json", ".jsonc", ".yaml", ".yml", ".js", ".mjs", ".ts", ".css", ".html", ".toml", ".svg", ".command", ".sh", ".cff", ".gitignore", ".sealed")
+TEXT = (".md", ".txt", ".py", ".r", ".rmd", ".qmd", ".json", ".jsonc", ".yaml", ".yml", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".mts", ".css", ".html", ".toml", ".svg", ".command", ".sh", ".cff", ".gitignore", ".sealed")
 
 
 def wanted(f, leave):

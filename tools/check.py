@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NOWIN = 0x08000000 if os.name == "nt" else 0
-TEXT = {".md", ".txt", ".py", ".r", ".rmd", ".json", ".jsonc", ".yaml", ".yml", ".js", ".mjs", ".ts", ".css", ".html", ".csv",
+TEXT = {".md", ".txt", ".py", ".r", ".rmd", ".json", ".jsonc", ".yaml", ".yml", ".js", ".mjs", ".ts", ".tsx", ".jsx", ".mts", ".css", ".html", ".csv",
         ".tsv", ".sh", ".command", ".cmd", ".ps1", ".cff", ".toml", ".svg", ""}
 OFFICE = {".docx", ".pptx", ".xlsx", ".zip"}
 ASSETS = {".csv", ".tsv", ".xlsx", ".rds", ".rdata", ".sav", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf", ".ttf",

@@ -17,5 +17,5 @@ OpenCode can read. They run the same checks.
 
 **Building the zip:** the deploy skill describes it step by step.
 
-By contributing you agree that your work is shared under the GNU AGPL, version 3. This is spare-time work: we read
+By contributing you agree that your work is shared under the GNU AGPL, version 3, and that Gilad Feldman, the author of this course, may also license it commercially, as the README offers. You keep the copyright in your work. This is spare-time work: we read
 everything, but cannot promise when we answer.

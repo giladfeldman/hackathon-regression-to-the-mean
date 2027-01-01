@@ -53,6 +53,6 @@ This software is licensed under the [GNU Affero General Public License v3.0](LIC
 
 **How to cite.** If you use this software in research, please cite it. GitHub's *Cite this repository* button (from [CITATION.cff](CITATION.cff)) gives APA and BibTeX. In APA style:
 
-> Feldman, G. (2027). *Regression to the mean* (Version 1.0.2) [Computer software]. https://github.com/giladfeldman/hackathon-regression-to-the-mean
+> Feldman, G. (2027). *Regression to the mean* (Version 1.0.3) [Computer software]. https://github.com/giladfeldman/hackathon-regression-to-the-mean
 
 <!-- license-citation:end -->

@@ -7,7 +7,7 @@ All students and scores are invented. Each made-up student has a skill that neve
 ## Before you start
 1. If this is still inside the zip: unpack the whole zip first (right-click > *Extract All* on Windows, double-click on a Mac), best in Documents.
 2. Do the task in `tasks/before.docx` (5 minutes, no help). Write your answers on paper. You do a similar one at the end. It is feedback for yourself, not a test.
-3. Double-click `START-WINDOWS.cmd` or `START-MAC.command`. It opens this guide and a window with a numbered menu. If this computer has the helper program `uv`, the first start may download Python with it; otherwise nothing is installed. That menu is the way without the AI. If your computer warns you: on Windows choose *More info > Run anyway*; on a Mac open *System Settings > Privacy & Security* and choose *Open Anyway*. If it still does not start, go on here: every step has a way without it.
+3. Double-click `START-WINDOWS.cmd` or `START-MAC.command`. It opens this guide and a window with a numbered menu. The first time a page also asks whether the kit may tell us, without your name, what worked and what did not; answer as you like, nothing is sent without your yes. If this computer has the helper program `uv`, the first start may download Python with it; otherwise nothing is installed. The menu is the way without the AI. If your computer warns you: on Windows choose *More info > Run anyway*; on a Mac open *System Settings > Privacy & Security* and choose *Open Anyway*. If it still does not start, go on here: every step has a way without it.
 4. To use an AI, see the next section. You can also do everything without it.
 
 ## The free AI: get it, open it, change it
@@ -56,7 +56,7 @@ Another invented class would give another number. This one is typical: over many
 column or the whole table, choose the whole table; otherwise students get the scores of others. Below the first 20 rows let the
 spreadsheet work out the average of each column (in Excel: `=AVERAGE(B2:B21)` and `=AVERAGE(C2:C21)`; other languages have their own name for AVERAGE).
 
-**Check yourself:** Why did the 20 move up, if nobody was taught? The usual wrong answer is "they tried harder the second time", because we look for a cause in the students. In this invented world there is no trying: only skill and luck.
+**Check yourself:** Why did the 20 move up, if nobody was taught? *Answer first; what we say is at the end of this guide.*
 
 ## Part 2: Where does the movement come from? (10 minutes)
 *Serves: O1, O2*
@@ -89,7 +89,7 @@ The 200 students and their skills are the same each time, but the 20 lowest are 
 
 **Without Python:** compare your guesses with the numbers above.
 
-**Check yourself:** Is there regression to the mean in a test without any luck? The usual wrong answer is "yes, extreme scorers always come back", because it sounds like a force that pulls. There is no force: the 20 lowest were chosen partly for bad luck, and luck does not repeat.
+**Check yourself:** Is there regression to the mean in a test without any luck? *Answer first; what we say is at the end of this guide.*
 
 ## Part 3: A comparison group (10 minutes)
 *Serves: O3*
@@ -123,7 +123,7 @@ Such a study is unclear evidence. It can still point towards a programme that wo
 
 **Without Python:** compare your guess with the numbers above.
 
-**Check yourself:** The programme group rose by 13.4 points. How much did the programme add? The usual wrong answer is "13.4", because the whole change is credited to the programme. The truth set in this world is 5, and the comparison group shows that most of the rise happens without it.
+**Check yourself:** The programme group rose by 13.4 points. How much did the programme add? *Answer first; what we say is at the end of this guide.*
 
 ## Where was the AI wrong, and how did you know?
 Write down one thing the AI got wrong or missed, and what you opened to find out: the line it ran, the data (`kit/data/scores.csv`) or the code (`kit/world.py`). If you found nothing wrong, write which number you checked and how. Without the AI: which of your guesses was furthest off, and what did you think that was not so?
@@ -136,6 +136,13 @@ Pick one, or your own:
 - Pick 5 or 100 students instead of 20: menu 10, or ask the AI for "worst with pick 5". Guess first who moves further.
 - Try a programme that adds 10 points: ask the AI for "compare with effect 10". How often does one study find it now?
 - Change the invented world itself, for example a test that got easier: ask the AI to do it in a copy of `kit/world.py` and to show you what it changed.
+
+## Check yourself: what we say
+**Step 1.3.** Why did the 20 move up, if nobody was taught? The usual wrong answer is "they tried harder the second time", because we look for a cause in the students. In this invented world there is no trying: only skill and luck.
+
+**Step 2.2.** Is there regression to the mean in a test without any luck? The usual wrong answer is "yes, extreme scorers always come back", because it sounds like a force that pulls. There is no force: the 20 lowest were chosen partly for bad luck, and luck does not repeat.
+
+**Step 3.2.** The programme group rose by 13.4 points. How much did the programme add? The usual wrong answer is "13.4", because the whole change is credited to the programme. The truth set in this world is 5, and the comparison group shows that most of the rise happens without it.
 
 ## If something goes wrong
 | You see | Do this |

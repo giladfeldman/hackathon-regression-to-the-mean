@@ -1,9 +1,9 @@
 {
  "version": "1.0",
  "files": {
-  "tools/check.py": "4e21381f751103fe36e81f7f6c921b1c126e0105615adfacac69173cc960e722",
+  "tools/check.py": "969d76e2e3270f38bae44bcbae7ace94fc0df17e49fd2394ad2d79e5edafdd82",
   "tools/words.json": "f2c3bbd726123caab66ba7d32021ce8cc554248edefdee4b079ba464627ad237",
-  "tools/build_zip.py": "3340d5313eb7f8f748325a5b59fa48575dc329b8beef410e4e5c954bd344019e",
+  "tools/build_zip.py": "a80644b8a61ca36468865ebbd5dc6917391bc2e9dfeaa3bd9ffbf0a1527b0260",
   "tools/word_copies.py": "3778d2bf5d551c6183c672e3215b42f407793121bba3be5c52904107c60f3c7e",
   "START-WINDOWS.cmd": "36e9e952e2b77265d4ebc89b0b8eaa2f5007760a7350807134e089c2bc0e6400",
   "START-MAC.command": "6f1fa965e616fd03c71625343fbca9859711ac3f4d114acc0ff48f7904e8d85e",
@@ -11,7 +11,7 @@
   "share/message.json": "5144cb1d0ac0936cc22e6cd745858b871a961920cf5f9b1b6813748838146cfd",
   "share/privacy.py": "d6d0cb66b9097ccc66c0360a0e3d13cc3a9bb745400ab683e93df99e738ddaa9",
   "share/share.py": "1355ba371a6289bef08840281e1ecd1088b633ec43fa20ea1f05f09b35876f2a",
-  "CONTRIBUTING.md": "bbc643a6ca00b75e6f796a4641915e690ff3823699318e3d04380be534c164d1",
+  "CONTRIBUTING.md": "413b545a3bfde72452ab547ecbe51a961c18e0271e2a6dfb9256d4a4d383aba7",
   "CODE_OF_CONDUCT.md": "4723dc8b6df2ff0208281a1de171de20948a28122f35bc6785933d96c69cbd30",
   "SECURITY.md": "13670fa9a3877afadf6a6aa29ddd6933c8833533c8308914fbf624193c410728",
   "LICENSE": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed",
