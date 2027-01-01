@@ -11,6 +11,9 @@ Thumbs.db
 .Rhistory
 .RData
 node_modules/
+.next/
+next-env.d.ts
+my-work/
 dist/
 sent/
 start/started.txt

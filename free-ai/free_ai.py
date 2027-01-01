@@ -22,7 +22,7 @@ NEWER = "https://raw.githubusercontent.com/giladfeldman/ai-for-better-metascienc
 MAX_BYTES = 40_000
 # services a kit may point to, and the only host where a learner is sent to make a free key. Never one that needs a card.
 HOSTS = {"openrouter": "openrouter.ai", "groq": "console.groq.com", "google": "aistudio.google.com", "nvidia": "build.nvidia.com",
-         "requesty": "app.requesty.ai", "zai": "z.ai", "cloudflare-workers-ai": "dash.cloudflare.com", "sambanova": "cloud.sambanova.ai",
+         "zai": "z.ai", "cloudflare-workers-ai": "dash.cloudflare.com", "sambanova": "cloud.sambanova.ai",
          "cohere": "dashboard.cohere.com", "cerebras": "cloud.cerebras.ai", "mistral": "console.mistral.ai"}
 SIGNUP = {"email": "an e-mail address", "google": "a Google account", "email+phone": "an e-mail address and a phone number"}
 OPENCODE = re.compile(r"[a-z0-9][a-z0-9._-]{0,60}-free")
@@ -64,7 +64,7 @@ def problems(d):
         if not isinstance(p.get("name"), str) or not PLAIN.fullmatch(p["name"]) or not PLAIN.fullmatch(str(p.get("note", "-")) or "-"):
             bad.append(f"{i}: the name or note is not plain text")
         m = p.get("free_models", [])
-        if not isinstance(m, list) or not all(isinstance(x, str) and NAME.fullmatch(x) for x in m) or (not m and i != "openrouter"):
+        if not isinstance(m, list) or not all(isinstance(x, str) and NAME.fullmatch(x) for x in m) or not m:
             bad.append(f"{i}: free_models is not a list of model names")
         elif i == "openrouter" and not all(x.endswith(":free") for x in m):
             bad.append("openrouter: only models that end in :free")

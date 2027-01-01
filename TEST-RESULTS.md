@@ -1,12 +1,13 @@
 # What was tested, and what was not
 
-Version 1.0.1. The zip offered for download has SHA-256: c7cd260bbb761163a9398a2b029851d5016d36776e3c5595b56fb8c63a3c14a9
+Version 1.0.2. The zip offered for download has SHA-256: 611e823f0c8a9ac208f026116f9e1191b274e453c6a0f8534890f4d7c238a3c8
 
 Which version a row is about: rows dated 2026-12-26 were done with version 1.0.0 or a build before it, and were not repeated unless a later row says so.
-Rows dated 2026-12-31 or later were done with 1.0.1. What changed between the two: `CHANGELOG.md`.
+Rows dated 2026-12-31, and rows that name 1.0.1, were done with 1.0.1; rows that name 1.0.2 with this version. What changed: `CHANGELOG.md`.
 
 | What | Where | How we know | Result | Date |
 |---|---|---|---|---|
+| Kit tests (26): as below, and every tie that changes a printed number is named in the guide | Windows 11, source folder of 1.0.2 | LOCAL-OS | passed | 2027-01-01 |
 | Start file, then every check and the whole route without an AI, on the unpacked zip of 1.0.1 | fresh computers at GitHub: Mac with an Apple chip, Mac with an Intel chip, Windows Server. Python was there already | REAL-OS: the workflow `real-computers.yml`; the same zip | passed on all three | 2027-01-01 |
 | Kit tests (25): the lesson holds with the new class; numbers in guide, tasks, key and slides match the code; the lesson plan adds up; damaged data, locked notes and wrong options are caught; all 11 menu entries | Windows 11, source folder | LOCAL-OS | passed | 2026-12-31 |
 | `tools/check.py --self-test`: one planted fault per check | Windows 11 | LOCAL-OS | 63 of 63 found | 2026-12-31 |

@@ -89,6 +89,16 @@ class Typical(unittest.TestCase):
             order = picker(rows, 200)
             self.assertNotEqual(order[i - 1][1], order[i][1], (picker.__name__, i))
 
+    def test_the_guide_names_every_tie_that_changes_a_number(self):
+        for luck in (0, 4, 8, 16):
+            rows = world.make(luck_sd=luck)
+            order = world.lowest(rows, 200)
+            shown = mean(r[2] for r in order[:20])
+            tied = [r for r in order if r[1] == order[19][1]]
+            least = (sum(r[2] for r in order[:20] if r not in tied) + sum(sorted(r[2] for r in tied)[:sum(r in tied for r in order[:20])])) / 20
+            if world.one(shown) != world.one(least):
+                self.assertIn(f"{world.one(shown)} would be {world.one(least)}", read("LEARN.md"), luck)
+
     def test_halves_are_rounded_as_on_paper(self):
         self.assertEqual([world.one(x) for x in (3.25, 6.45, 69.75, -.85, -.04, 0)], ["3.3", "6.5", "69.8", "-0.9", "0.0", "0.0"])
         self.assertEqual([world.one(x, True) for x in (3.25, -.85, 0)], ["+3.3", "-0.9", "+0.0"])
@@ -162,9 +172,9 @@ class Texts(unittest.TestCase):
     def test_how_often_one_study_finds_the_effect(self):
         out = output("compare", "--effect", "5")
         self.assertIn("between -6.4 and +6.5 in 95 of 100", out)
-        self.assertIn("more than +6.5 in 296 of the 1000", out)
-        self.assertIn("in only 296 of the 1000 schools. In the other 704", read("LEARN.md"))
-        self.assertIn("only 296 of 1000 schools", re.sub(r"\s+", " ", read("slides/deck.yaml")))
+        self.assertIn("more than +6.5 in 289 of the 1000", out)
+        self.assertIn("in only 289 of the 1000 schools. In the other 711", read("LEARN.md"))
+        self.assertIn("only 289 of 1000 schools", re.sub(r"\s+", " ", read("slides/deck.yaml")))
 
     def test_every_row_of_the_key_is_what_the_code_gives(self):
         key = read("answers/tasks-key.md")
@@ -180,7 +190,7 @@ class Texts(unittest.TestCase):
             d = re.search(r"two changes: (\S+)", out)[1]
             self.assertIn(f"| {step}, effect {effect} | changes {a} and {b}, difference {d}", key)
             self.assertIn(f"The difference is {d}", read("LEARN.md"))
-        self.assertIn("in 296 of 1000 schools", key)
+        self.assertIn("in 289 of 1000 schools", key)
 
     def test_every_step_with_the_menu_has_a_way_without_python(self):
         for part in re.split(r"\n### Step ", read("LEARN.md"))[1:]:

@@ -36,7 +36,7 @@ TEXT = {".md", ".txt", ".py", ".r", ".rmd", ".json", ".jsonc", ".yaml", ".yml", 
 OFFICE = {".docx", ".pptx", ".xlsx", ".zip"}
 ASSETS = {".csv", ".tsv", ".xlsx", ".rds", ".rdata", ".sav", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf", ".ttf",
           ".otf", ".woff", ".woff2", ".mp4", ".mp3"}
-SKIP_DIRS = {".git", "__pycache__", "node_modules", "tmp", ".pytest_cache"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", ".next", "my-work", "tmp", ".pytest_cache"}
 SKILLS = ("review", "qa", "cleanup", "deploy", "demo")
 FILES = ["README.md", "LEARN.md", "TEACH.md", "PRIVACY.md", "TEST-RESULTS.md", "TODO.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
          "SECURITY.md", "THIRD-PARTY.md", "CHANGELOG.md", "CITATION.cff", "LICENSE", ".gitignore", "free-ai.json",

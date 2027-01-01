@@ -71,8 +71,8 @@ def many_studies(effect, times=1000):
     gains, differences = [], []
     for s in range(times):
         r = one_study(make(seed=10_000 + 2 * s), effect, seed=s)
-        gains.append(r["gain_a"])
-        differences.append(r["difference"])
+        gains.append(round(r["gain_a"], 6))               # 6.5 computed as 6.499999999999999 would count as less than 6.5
+        differences.append(round(r["difference"], 6))
     return gains, differences
 
 

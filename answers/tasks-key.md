@@ -24,7 +24,7 @@ The averages and the differences are each worked out first and rounded last, hal
 | 2.2, luck 8 | 42.3, then 52.2 |
 | 2.2, luck 16 | 30.6, then 55.6 |
 | 3.1, effect 0 | changes +8.4 and +7.0, difference +1.4 |
-| 3.2, effect 5 | changes +13.4 and +7.0, difference +6.4; more than luck alone in 296 of 1000 schools |
+| 3.2, effect 5 | changes +13.4 and +7.0, difference +6.4; more than luck alone in 289 of 1000 schools |
 | own idea, 5 lowest | 34.6, then 45.2 |
 | own idea, 100 lowest | 51.6, then 55.3 |
 | own idea, split 2 | changes +9.0 and +6.3, difference +2.7 |

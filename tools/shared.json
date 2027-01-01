@@ -1,7 +1,7 @@
 {
  "version": "1.0",
  "files": {
-  "tools/check.py": "0f85ddd70b4d5ce94b92dca6d8efd4b0908f0ebaa78e626b225277243c66b164",
+  "tools/check.py": "4e21381f751103fe36e81f7f6c921b1c126e0105615adfacac69173cc960e722",
   "tools/words.json": "f2c3bbd726123caab66ba7d32021ce8cc554248edefdee4b079ba464627ad237",
   "tools/build_zip.py": "3340d5313eb7f8f748325a5b59fa48575dc329b8beef410e4e5c954bd344019e",
   "tools/word_copies.py": "3778d2bf5d551c6183c672e3215b42f407793121bba3be5c52904107c60f3c7e",
@@ -15,7 +15,7 @@
   "CODE_OF_CONDUCT.md": "4723dc8b6df2ff0208281a1de171de20948a28122f35bc6785933d96c69cbd30",
   "SECURITY.md": "13670fa9a3877afadf6a6aa29ddd6933c8833533c8308914fbf624193c410728",
   "LICENSE": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed",
-  ".gitignore": "2bd73c75696947ae804c4b3bb5cc01d5eaf49ca08ba598d93d5e4dbf870ce30f",
+  ".gitignore": "65591441bf25b718bfd6e8ddd89348070c8baf92bb8ac2f8792d8e79b2e34c54",
   ".gitattributes": "3de8f6de106d6a13469cdf701ae9bd37aa6e6b7fb26ec202acf41906b923cce9",
   ".github/PULL_REQUEST_TEMPLATE.md": "68be90d3b57a03513a1811e0e3239ad19b092714020823eeebf62f6a084e4add",
   ".github/workflows/real-computers.yml": "cbc1f087e083491f3e805ec28b5c238afb58eac519e990eee4f1a7ce8baff33d",
@@ -35,7 +35,7 @@
   "slides/system/template.pptx": "34bc7fe02290483544ebbad2ceeaaa4bea3ee9ca798ccf8f2a51d71ae712e1ca",
   "slides/system/HOW-TO.md": "c80e5cbc0078d847ecf9aa3406c809f53a35ab9e7b1c090848135ecbbb29256f",
   "tools/md_to_docx.py": "e65fd0f6683bb60d4fbe59e857162dade7ace50520ef5f97298b0f19f55f9093",
-  "free-ai.json": "ec303d4a68e4aa102fe620dab02ab569409f8575520b990c16be0702c888d957",
-  "free-ai/free_ai.py": "92b50505dbb6fa70807ba73c1ecfb6988933c72a9dda12d092e14df282f436ca"
+  "free-ai.json": "7a03ede985f69b95f87216732f952cb8c417e89c7439afe2936f5a8bcbbb1c8c",
+  "free-ai/free_ai.py": "8972c060435512b8be619a6d2007e581260df54911f03cf2858e0ecd15eb21d5"
  }
 }

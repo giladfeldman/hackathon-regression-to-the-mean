@@ -1,6 +1,6 @@
 {
  "name": "regression-to-the-mean",
- "version": "1.0.1",
+ "version": "1.0.2",
  "learner_docs": [
   "LEARN.md",
   "tasks/before.md",

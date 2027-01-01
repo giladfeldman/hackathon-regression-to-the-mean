@@ -81,6 +81,8 @@ spreadsheet work out the average of each column (in Excel: `=AVERAGE(B2:B21)` an
 
 **You should see:** with luck 0 the 20 lowest do not move at all. With luck 4 they rise from 46.7 to 49.9, with luck 8 from 42.3 to 52.2, and with luck 16 from 30.6 to 55.6.
 
+When two students tie at the edge of a group, the kit takes the one with the lower number. That matters once here: with luck 4 two students share the 20th place, and with the other one 49.9 would be 49.0.
+
 The 200 students and their skills are the same each time, but the 20 lowest are not the same people. With more luck the lowest scores are lower, and more of what makes them low is bad luck.
 
 **Without the AI:** in the menu choose 4 (luck 0), 5 (luck 4) and 6 (luck 16). You have seen luck 8 already: it is the data file of step 1.3.
@@ -114,7 +116,7 @@ The 200 students and their skills are the same each time, but the 20 lowest are 
 
 **You should see:** a change of +13.4 with the programme and +7.0 without. The difference is +6.4. Over 1000 schools it averages +4.9, close to the true 5. In 95 of 100 schools it lies between -1.4 and +11.5, so one school can land far from 5.
 
-Would one study find it? A programme that adds nothing already gives differences between -6.4 and +6.5 by luck. This programme gave more than +6.5, a difference that luck alone rarely gives, in only 296 of the 1000 schools. In the other 704 the difference was one that luck alone gives too, like the +6.4 of this school.
+Would one study find it? A programme that adds nothing already gives differences between -6.4 and +6.5 by luck. This programme gave more than +6.5, a difference that luck alone rarely gives, in only 289 of the 1000 schools. In the other 711 the difference was one that luck alone gives too, like the +6.4 of this school.
 Such a study is unclear evidence. It can still point towards a programme that works, and it never shows that the programme does nothing. A larger study, or several, would tell more.
 
 **Without the AI:** in the menu choose 8. The last two lines of the result say how often one study would find the effect.
